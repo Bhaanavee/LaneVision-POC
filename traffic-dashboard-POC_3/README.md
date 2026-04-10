@@ -7,6 +7,8 @@ This proof of concept demonstrates the **frontend dashboard visualization** of t
 The dashboard displays **lane-wise vehicle counts, traffic density, signal status, and vehicle type distribution** using **hardcoded JSON data**.
 
 This PoC validates the **user interface and visualization layer** of the system before integrating real-time data from the vehicle detection and traffic analysis modules.
+<img width="1919" height="1003" alt="image" src="https://github.com/user-attachments/assets/7c126788-e861-4882-860f-6bccae932843" />
+
 
 ---
 
