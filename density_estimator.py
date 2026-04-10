@@ -11,7 +11,7 @@ import config
 from lane_segmentation import Lane
 
 
-# ── Density classification ──────────────────────────────────────────────────────
+# Density classification 
 
 def classify_density(count: int) -> str:
     """
@@ -29,7 +29,7 @@ def classify_density(count: int) -> str:
         return "HIGH"
 
 
-# ── Per-lane density report ────────────────────────────────────────────────────
+# Per lane density
 
 @dataclass
 class LaneDensity:
