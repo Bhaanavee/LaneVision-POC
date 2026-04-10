@@ -4,14 +4,10 @@
 # In[1]:
 
 
-import ultralytics
-print("Ultralytics is installed")
-
-
-# In[2]:
-
-
+from pathlib import Path
 from ultralytics import YOLO
+
+print("Ultralytics is installed")
 
 
 # In[3]:
@@ -23,8 +19,10 @@ model = YOLO("yolov8n.pt")
 # In[4]:
 
 
+input_video = Path("data/Short.mp4")
+
 results = model.predict(
-    source="Short.mp4",    
+    source=str(input_video),
     save=True,             
     stream=True,          
     conf=0.10               
@@ -37,7 +35,14 @@ for r in results:
 
 
 import os
-os.listdir("runs/detect/predict4")
+
+detect_dir = Path("runs/detect")
+predict_dirs = [path for path in detect_dir.glob("predict*") if path.is_dir()]
+if not predict_dirs:
+    raise FileNotFoundError("No YOLO output directory was created in runs/detect")
+
+latest_predict_dir = max(predict_dirs, key=lambda path: path.stat().st_mtime)
+print(os.listdir(latest_predict_dir))
 
 
 # In[6]:
@@ -46,7 +51,23 @@ os.listdir("runs/detect/predict4")
 import cv2
 import matplotlib.pyplot as plt
 
-cap = cv2.VideoCapture("runs/detect/predict4/Short.avi")
+video_extensions = {".avi", ".mp4", ".mov", ".mkv"}
+output_videos = sorted(
+    [
+        path
+        for path in latest_predict_dir.iterdir()
+        if path.is_file() and path.suffix.lower() in video_extensions
+    ],
+    key=lambda path: path.stat().st_mtime,
+    reverse=True
+)
+if not output_videos:
+    raise FileNotFoundError(f"No output video found in {latest_predict_dir}")
+
+output_video = output_videos[0]
+print(f"Opening output video: {output_video}")
+
+cap = cv2.VideoCapture(str(output_video))
 
 ret, frame = cap.read()
 
@@ -65,7 +86,5 @@ cap.release()
 
 
 # In[ ]:
-
-
 
 
